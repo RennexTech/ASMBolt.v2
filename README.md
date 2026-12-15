@@ -16,6 +16,10 @@ You can launch a project folder into a new workspace and compile multiple files 
 
 You can also compile individual assemlby language project files. 
 
+My NASM compiles well on Linux: 
+
+<img width="1678" height="890" alt="image" src="https://github.com/user-attachments/assets/149e0a22-f876-4ba4-a10f-0132d1d72320" />
+
 Every source file builds into its own folder, named after the file. So rust.asm compiles to rust/ folder. 
 
 - Line-aware diagnostics are added to Problems and marked in the editor gutter when the assembler reports a source line.
