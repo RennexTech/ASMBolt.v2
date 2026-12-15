@@ -1,4 +1,4 @@
-# ASM Bolt — Assembly Workbench (Qt 6 / C++17)
+# ASM Bolt: Assembly Workbench (Qt 6 / C++17)
 
 **ASMBolt** is back and now its fully functional...💥😈🤘
 
@@ -20,7 +20,11 @@ My NASM compiles well on Linux:
 
 <img width="1678" height="890" alt="image" src="https://github.com/user-attachments/assets/149e0a22-f876-4ba4-a10f-0132d1d72320" />
 
-Every source file builds into its own folder, named after the file. So rust.asm compiles to rust/ folder. 
+Separation of projects instead of compiling everything into a single confused folder. 
+
+First.c compiles to First/ folder. 
+
+Rust_is_been_stolen_by_vibe_coders.rs compiles to Rust_is_been_stolen_by_vibe_coders/ folder. 
 
 - Line-aware diagnostics are added to Problems and marked in the editor gutter when the assembler reports a source line.
 - See [docs/ASSEMBLER_SYNTAX_CHECKS.md](docs/ASSEMBLER_SYNTAX_CHECKS.md) for exact behavior and limitations.
