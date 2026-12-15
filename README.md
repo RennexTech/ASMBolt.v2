@@ -2,7 +2,9 @@
 
 **ASMBolt** is back and now its fully functional...💥😈🤘
 
-If you want to work with assembly, syntax highlight it, use this IDE.
+<img width="1680" height="979" alt="image" src="https://github.com/user-attachments/assets/2f93c8df-3945-447f-abbd-207da07da767" />
+
+If you want to work with multiple assembly language variants, syntax highlight them automatically, and compile them, use ASMBolt IDE.
 
 **NASM, MASM, GNU as, FASM and ARM GNU assembly**. 
 
