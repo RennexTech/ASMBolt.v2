@@ -23,7 +23,7 @@ Every source file builds into its own folder, named after the file. So rust.asm 
 - Line-aware diagnostics are added to Problems and marked in the editor gutter when the assembler reports a source line.
 - See [docs/ASSEMBLER_SYNTAX_CHECKS.md](docs/ASSEMBLER_SYNTAX_CHECKS.md) for exact behavior and limitations.
 - Requirements: Qt 6 (Widgets), CMake 3.21+, and a C++17 compiler.
-- Double-click **`build.bat`**. It finds Qt (C: to H:), builds a Release exe and produces `dist\ASMBolt\ASMBolt.exe` plus `dist\ASMBolt-win64.zip`. Options: `debug`, `clean`, `nozip`, `nopause`.
+- Multiple build systems and build variants for those who want single executables or dll-versions or macos and linux. 
 - Details and troubleshooting: [docs/BUILDING.md](docs/BUILDING.md).
 
 ### Qt Creator
