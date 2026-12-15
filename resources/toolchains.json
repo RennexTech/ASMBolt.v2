@@ -1,0 +1,86 @@
+{
+  "tools": [
+    {
+      "id": "msvc", "name": "MSVC (MASM + link.exe)", "category": "Assemblers", "special": "msvc",
+      "homepage": "https://visualstudio.microsoft.com/downloads/",
+      "note": "Install 'Build Tools for Visual Studio' with the C++ workload. Provides ml64, ml and link."
+    },
+    {
+      "id": "nasm", "name": "NASM", "category": "Assemblers",
+      "exes": ["nasm"], "versionArgs": ["-v"],
+      "searchDirs": ["%ProgramFiles%/NASM", "%ProgramFiles(x86)%/NASM", "%LOCALAPPDATA%/bin/NASM", "%LOCALAPPDATA%/Microsoft/WinGet/Packages/NASM.NASM*/*", "%APPDIR%/tools/nasm*", "{DRIVE}:/nasm*", "/opt/nasm*"],
+      "homepage": "https://www.nasm.us/pub/nasm/releasebuilds/",
+      "note": "Download the win64 zip, or install with your package manager."
+    },
+    {
+      "id": "fasm", "name": "FASM", "category": "Assemblers",
+      "exes": ["fasm", "fasm2"], "versionArgs": [],
+      "searchDirs": ["%ProgramFiles%/fasm*", "%ProgramFiles(x86)%/fasm*", "%LOCALAPPDATA%/Microsoft/WinGet/Packages/fasm.fasm*/*", "%APPDIR%/tools/fasm*", "{DRIVE}:/fasm*", "/opt/fasm*", "~/fasm*"],
+      "homepage": "https://flatassembler.net/download.php",
+      "note": "Unzip anywhere. ASMBolt sets the INCLUDE path for you."
+    },
+    {
+      "id": "uasm", "name": "UASM (free MASM)", "category": "Assemblers",
+      "exes": ["uasm", "uasm64", "UASM"], "versionArgs": [],
+      "searchDirs": ["%APPDIR%/tools/uasm*", "{DRIVE}:/uasm*", "/opt/uasm*", "~/uasm*"],
+      "homepage": "https://www.terraspace.co.uk/uasm.html",
+      "note": "MASM-compatible. Lets MASM code build without Visual Studio, and on Linux."
+    },
+    {
+      "id": "gpp", "name": "G++ (C++)", "category": "Compilers",
+      "exes": ["g++"], "versionArgs": ["--version"],
+      "searchDirs": ["{DRIVE}:/Qt/Tools/mingw*_64/bin", "{DRIVE}:/msys64/ucrt64/bin", "{DRIVE}:/msys64/mingw64/bin", "{DRIVE}:/mingw64/bin", "{DRIVE}:/winlibs*/mingw64/bin"],
+      "homepage": "https://winlibs.com/",
+      "note": "Compiles C++. C is compiled by GCC below; MSVC's cl is used automatically when needed."
+    },
+    {
+      "id": "rustc", "name": "Rust (rustc)", "category": "Compilers",
+      "exes": ["rustc"], "versionArgs": ["--version"],
+      "searchDirs": ["~/.cargo/bin", "%USERPROFILE%/.cargo/bin"],
+      "homepage": "https://rustup.rs/",
+      "note": "Install with rustup."
+    },
+    {
+      "id": "as", "name": "GNU as (GAS)", "category": "Toolchains",
+      "exes": ["as"], "versionArgs": ["--version"],
+      "searchDirs": ["{DRIVE}:/Qt/Tools/mingw*_64/bin", "{DRIVE}:/msys64/ucrt64/bin", "{DRIVE}:/msys64/mingw64/bin", "{DRIVE}:/mingw64/bin", "{DRIVE}:/winlibs*/mingw64/bin"],
+      "homepage": "https://winlibs.com/",
+      "note": "Qt ships MinGW in Qt/Tools/mingw*. Otherwise grab WinLibs."
+    },
+    {
+      "id": "gcc", "name": "GCC (linker driver)", "category": "Toolchains",
+      "exes": ["gcc"], "versionArgs": ["--version"],
+      "searchDirs": ["{DRIVE}:/Qt/Tools/mingw*_64/bin", "{DRIVE}:/msys64/ucrt64/bin", "{DRIVE}:/msys64/mingw64/bin", "{DRIVE}:/mingw64/bin", "{DRIVE}:/winlibs*/mingw64/bin"],
+      "homepage": "https://winlibs.com/",
+      "note": "Used to link NASM / GAS / UASM objects into executables."
+    },
+    {
+      "id": "ld", "name": "GNU ld", "category": "Toolchains",
+      "exes": ["ld"], "versionArgs": ["--version"],
+      "searchDirs": ["{DRIVE}:/Qt/Tools/mingw*_64/bin", "{DRIVE}:/msys64/ucrt64/bin", "{DRIVE}:/msys64/mingw64/bin", "{DRIVE}:/mingw64/bin", "{DRIVE}:/winlibs*/mingw64/bin"],
+      "homepage": "https://winlibs.com/",
+      "note": "Direct linking of _start based programs on Linux."
+    },
+    {
+      "id": "clang", "name": "Clang / LLVM", "category": "Toolchains",
+      "exes": ["clang"], "versionArgs": ["--version"],
+      "searchDirs": ["%ProgramFiles%/LLVM/bin", "{DRIVE}:/LLVM/bin"],
+      "homepage": "https://github.com/llvm/llvm-project/releases",
+      "note": "Optional. Can assemble ARM64 / GAS syntax for any target."
+    },
+    {
+      "id": "arm64as", "name": "ARM64 assembler", "category": "ARM",
+      "exes": ["aarch64-linux-gnu-as", "aarch64-none-elf-as", "aarch64-elf-as"], "versionArgs": ["--version"],
+      "searchDirs": ["%ProgramFiles(x86)%/Arm GNU Toolchain*/bin", "%ProgramFiles%/Arm GNU Toolchain*/bin", "%APPDIR%/tools/arm*/bin"],
+      "homepage": "https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads",
+      "note": "Arm GNU Toolchain (aarch64-none-elf), or install clang."
+    },
+    {
+      "id": "arm32as", "name": "ARM32 assembler", "category": "ARM",
+      "exes": ["arm-none-eabi-as", "arm-linux-gnueabihf-as"], "versionArgs": ["--version"],
+      "searchDirs": ["%ProgramFiles(x86)%/Arm GNU Toolchain*/bin", "%ProgramFiles%/Arm GNU Toolchain*/bin", "%APPDIR%/tools/arm*/bin"],
+      "homepage": "https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads",
+      "note": "Arm GNU Toolchain (arm-none-eabi)."
+    }
+  ]
+}

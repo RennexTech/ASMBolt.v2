@@ -1,0 +1,10 @@
+{
+  "name": "ASMBoltWin32Test",
+  "files": [
+    "main_gui.cpp",
+    "asm_engine.asm"
+  ],
+  "ignored": [],
+  "cflags": [],
+  "libs": []
+}
