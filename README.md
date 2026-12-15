@@ -1,6 +1,6 @@
 # ASMBolt: Assembly Workbench (Qt 6 / C++17)
 
-**ASMBolt** is back and now its fully functional...💥😈🤘
+**ASMBolt** is back and now its fully functional...💥
 
 <img width="1680" height="979" alt="image" src="https://github.com/user-attachments/assets/2f93c8df-3945-447f-abbd-207da07da767" />
 
