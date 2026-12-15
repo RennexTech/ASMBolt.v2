@@ -114,3 +114,32 @@ Notes:
 | `.gitattributes` | keeps `.bat` / `.iss` as CRLF and `.sh` as LF so Git does not break them |
 
 Bump the version in one place: the `project(ASMBolt VERSION x.y.z)` line in `CMakeLists.txt`. File names, the installer and the exe's properties follow it.
+
+---
+
+# Building on Linux (Kali, Debian, Ubuntu, Fedora, Arch, openSUSE)
+
+```
+cd ASMBolt_v2
+./build.sh
+```
+That is all. The script:
+1. installs what is missing (compiler, CMake, Ninja, Qt 6 dev files, qmake, dpkg-dev, curl ...) with `apt`, `dnf`, `pacman` or `zypper`
+   (asks for sudo only if it has to install something; run it as root and it just goes),
+2. finds `qmake` wherever the distro hid it and repairs a dangling `/usr/bin/qmake6` link,
+3. on a small VM (low free RAM) picks fewer compile jobs and offers a temporary 2 GB swap file,
+4. downloads the Lilex font if `fonts/` is empty,
+5. builds, starts the program headless once to prove it opens a window, then makes the packages,
+6. writes `dist/` with an AppImage, a `.deb`, a `.tar.gz` and `SHA256SUMS-linux.txt`.
+
+Options: `./build.sh appimage|deb|tgz` for one format, `--clean`, `--jobs N`, `--yes` (no questions),
+`--no-deps` (never install), `--deps-only`, `--menu`, `--no-test`, `--help`.
+
+Run the results:
+```
+chmod +x dist/ASMBolt-*.AppImage && ./dist/ASMBolt-*.AppImage       # add --appimage-extract-and-run if FUSE is missing
+sudo apt install ./dist/asmbolt_*.deb && asmbolt
+tar xzf dist/ASMBolt-*.tar.gz && ./ASMBolt-*/bin/asmbolt
+```
+No `qmake6` needed on your PATH: CMake finds Qt through `qt6-base-dev`. If the AppImage is skipped with
+"no working qmake", the script prints what the package installed; send me that output.

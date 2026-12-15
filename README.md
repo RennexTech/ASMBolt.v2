@@ -1,10 +1,8 @@
-# ASMBolt: Assembly Workbench (Qt 6 / C++17)
+# ASM Bolt — Assembly Workbench (Qt 6 / C++17)
 
-**ASMBolt** is back and now its fully functional...💥
+**ASMBolt** is back and now its fully functional...💥😈🤘
 
-<img width="1680" height="979" alt="image" src="https://github.com/user-attachments/assets/2f93c8df-3945-447f-abbd-207da07da767" />
-
-If you want to work with multiple assembly language variants, syntax highlight them automatically, and compile them, use ASMBolt IDE.
+If you want to work with assembly, syntax highlight it, use this IDE.
 
 **NASM, MASM, GNU as, FASM and ARM GNU assembly**. 
 
@@ -23,7 +21,7 @@ Every source file builds into its own folder, named after the file. So rust.asm 
 - Line-aware diagnostics are added to Problems and marked in the editor gutter when the assembler reports a source line.
 - See [docs/ASSEMBLER_SYNTAX_CHECKS.md](docs/ASSEMBLER_SYNTAX_CHECKS.md) for exact behavior and limitations.
 - Requirements: Qt 6 (Widgets), CMake 3.21+, and a C++17 compiler.
-- Multiple build systems and build variants for those who want single executables or dll-versions or macos and linux. 
+- Double-click **`build.bat`**. It finds Qt (C: to H:), builds a Release exe and produces `dist\ASMBolt\ASMBolt.exe` plus `dist\ASMBolt-win64.zip`. Options: `debug`, `clean`, `nozip`, `nopause`.
 - Details and troubleshooting: [docs/BUILDING.md](docs/BUILDING.md).
 
 ### Qt Creator

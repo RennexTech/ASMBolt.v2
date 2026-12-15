@@ -23,7 +23,8 @@ fetch "$GH/AppImage/appimagetool/releases/download/continuous/appimagetool-$ARCH
 # Work without FUSE (containers, CI, some desktops).
 export APPIMAGE_EXTRACT_AND_RUN=1
 export PATH="$TOOLS:$PATH"
-if [ -n "${QT_PREFIX:-}" ] && [ -x "$QT_PREFIX/bin/qmake" ]; then export QMAKE="$QT_PREFIX/bin/qmake"
+if [ -n "${QMAKE:-}" ] && [ -x "$QMAKE" ]; then export QMAKE                      # build.sh already found a working one
+elif [ -n "${QT_PREFIX:-}" ] && [ -x "$QT_PREFIX/bin/qmake" ]; then export QMAKE="$QT_PREFIX/bin/qmake"
 else export QMAKE="$(command -v qmake6 || command -v qmake || true)"; fi
 [ -n "$QMAKE" ] || { echo "[!] qmake not found (needed by the Qt plugin). Install qt6-base-dev or pass --qt <Qt dir>." >&2; exit 1; }
 export LD_LIBRARY_PATH="${QT_PREFIX:+$QT_PREFIX/lib:}${LD_LIBRARY_PATH:-}"
