@@ -1,4 +1,4 @@
-# ASMBolt Multi-Workspace Upgrade — Implementation Notes
+# ASMBolt Multi-Workspace Upgrade: Implementation Notes
 
 ## Included in this revision
 
