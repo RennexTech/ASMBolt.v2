@@ -1,9 +1,12 @@
 # Finds the newest Qt 6 MinGW kit, the newest MinGW compiler and Ninja inside a Qt install,
 # and writes them to a small .bat file that build.bat then "call"s.
 #
-# Usage:  cmake -DOUT=<file.bat> [-DQT_ROOT=<folder holding 6.x.y and Tools>] -P detect-qt.cmake
+# Usage:  cmake -DOUT=<file.bat> [-DROOT=<project folder>] [-DQT_ROOT=<folder holding 6.x.y and Tools>] -P detect-qt.cmake
 #
 # Overrides (environment or -D): QT_ROOT, QT_KIT (e.g. D:\Qt\6.12.1\mingw_64), MINGW (e.g. D:\Qt\Tools\mingw1310_64)
+#
+# Also reports: QT_VER (6.12.1), QT_SRC (the Qt "Sources" component, when installed) and APP_VERSION
+# (read from the project() line of <ROOT>/CMakeLists.txt).
 # "Newest" is a natural sort, so 6.12.1 beats 6.9.0 and mingw1310_64 beats mingw900_64.
 cmake_minimum_required(VERSION 3.21)
 
@@ -59,14 +62,31 @@ endif()
 
 newest_dir(NINJA_DIR "ninja.exe" "${QT_ROOT}/Tools/Ninja*")
 
-message(STATUS "Qt kit : ${QT_KIT}")
+# Qt version of the chosen kit, and the optional "Sources" component beside it (used to build a static Qt).
+get_filename_component(_kit_ver_dir "${QT_KIT}" DIRECTORY)
+get_filename_component(QT_VER "${_kit_ver_dir}" NAME)
+set(QT_SRC "")
+if(EXISTS "${_kit_ver_dir}/Src/configure.bat" AND EXISTS "${_kit_ver_dir}/Src/qtbase")
+    set(QT_SRC "${_kit_ver_dir}/Src")
+endif()
+
+# Application version, so build.bat can name the files ASMBolt-<version>-win64-*.
+set(APP_VERSION "")
+if(ROOT AND EXISTS "${ROOT}/CMakeLists.txt")
+    file(READ "${ROOT}/CMakeLists.txt" _cmake_text)
+    if(_cmake_text MATCHES "project\\(ASMBolt VERSION ([0-9]+(\\.[0-9]+)*)")
+        set(APP_VERSION "${CMAKE_MATCH_1}")
+    endif()
+endif()
+
+message(STATUS "Qt kit : ${QT_KIT}  (Qt ${QT_VER})")
 message(STATUS "MinGW  : ${MINGW}")
 if(NINJA_DIR)
     message(STATUS "Ninja  : ${NINJA_DIR}")
 endif()
 
 set(content "")
-foreach(var QT_ROOT QT_KIT MINGW NINJA_DIR)
+foreach(var QT_ROOT QT_KIT MINGW NINJA_DIR QT_SRC QT_VER APP_VERSION)
     if(${var})
         file(TO_NATIVE_PATH "${${var}}" native)
     else()

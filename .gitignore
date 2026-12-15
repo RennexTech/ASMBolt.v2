@@ -4,3 +4,8 @@ build-win/
 build-win-debug/
 dist/
 *.user
+build-win-static/
+build-linux/
+build-mac/
+.cache/
+*.AppImage

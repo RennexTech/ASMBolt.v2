@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=ASMBolt
+GenericName=Assembly workbench
+Comment=Write, build and run NASM, MASM, GAS, FASM and ARM assembly
+Exec=asmbolt %F
+Icon=asmbolt
+Terminal=false
+Categories=Development;IDE;
+Keywords=assembly;asm;nasm;masm;gas;fasm;arm;
+StartupWMClass=ASMBolt

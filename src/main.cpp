@@ -17,6 +17,11 @@ int main(int argc, char *argv[])
     const QString fontsDir = QDir(QCoreApplication::applicationDirPath()).filePath("fonts");
     QDirIterator fontIt(fontsDir, QStringList() << "*.ttf" << "*.otf", QDir::Files, QDirIterator::Subdirectories);
     while (fontIt.hasNext()) QFontDatabase::addApplicationFont(fontIt.next());
+#ifdef ASMBOLT_EMBEDDED_FONTS
+    // Single-file builds carry their fonts inside the executable (see ASMBOLT_EMBED_FONTS in CMakeLists.txt).
+    QDirIterator embeddedFonts(":/embedded-fonts", QStringList() << "*.ttf" << "*.otf", QDir::Files, QDirIterator::Subdirectories);
+    while (embeddedFonts.hasNext()) QFontDatabase::addApplicationFont(embeddedFonts.next());
+#endif
     app.setWindowIcon(QIcon(":/icons/app.png"));
     Theme::apply(app);
 
