@@ -1,0 +1,1 @@
+{ "name": "c_with_asm", "files": ["main.c", "add.asm"], "ignored": [], "cflags": [], "libs": [] }
