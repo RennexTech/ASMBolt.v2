@@ -1,5 +1,7 @@
 # ASM Bolt: Assembly Workbench (Qt 6 / C++17)
 
+<img width="1680" height="1002" alt="image" src="https://github.com/user-attachments/assets/a060c205-2405-4c51-a04d-48338bd2d3e3" />
+
 **ASMBolt** is back and now its fully functional...💥😈🤘
 
 If you want to work with assembly, syntax highlight it, use this IDE.
